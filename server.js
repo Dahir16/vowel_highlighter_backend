@@ -1,18 +1,19 @@
 const express = require('express');
+const cors = require('cors');
 const { createClient } = require('@supabase/supabase-js');
 const path = require('path');
 require('dotenv').config();
 
+
 const app = express();
+app.use(cors());
 
 app.use(express.json());
 
-app.use(express.static(path.join(__dirname, '../public')));
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/index.html'));
+  res.json({ status: 'ok', message: 'API is running' });
 });
-
 const supabase = createClient (
     process.env.SUPABASE_URL,
     process.env.SUPABASE_KEY
@@ -64,6 +65,8 @@ app.delete('/texts/:id', async (req, res) => {
 
 
 
-app.listen(5000, () => {
-    console.log('The server is running at port 5000');
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
